@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    image: todolist-backend:local
+    env_file:
+      - ./backend/.env
+    environment:
+      NODE_ENV: production
+      PORT: "8000"
+      ALLOWED_ORIGINS: http://localhost:3001
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    image: todolist-frontend:local
+    ports:
+      - "127.0.0.1:3001:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
